@@ -212,6 +212,12 @@ html.js-anim .case-full.open .case-body { opacity: 1; translate: 0 0; }
 .tf input, .tf textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(17,17,17,0.25); padding: 10px 0 12px; color: var(--ink); font-family: var(--sans); font-size: clamp(17px, 1.5vw, 22px); font-weight: 300; outline: none; border-radius: 0; resize: none; transition: border-color .3s; }
 .tf textarea { min-height: 52px; line-height: 1.5; }
 .tf input:focus, .tf textarea:focus { border-bottom-color: var(--gold); }
+.tf select { width: 100%; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23111111' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 2px center / 14px 14px; border: none; border-bottom: 1px solid rgba(17,17,17,0.25); padding: 10px 28px 12px 0; color: var(--ink); font-family: var(--sans); font-size: clamp(17px, 1.5vw, 22px); font-weight: 300; outline: none; border-radius: 0; -webkit-appearance: none; appearance: none; cursor: pointer; transition: border-color .3s; }
+.tf select:focus { border-bottom-color: var(--gold); }
+.tf .tf-other { margin-top: 18px; }
+.tf .tf-other[hidden] { display: none; }
+.tf-na { padding: 15px 28px; background: transparent; color: var(--ink); border: 1px solid var(--rule); font-family: var(--sans); font-size: 9px; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; cursor: pointer; transition: background .3s, color .3s; }
+.tf-na:hover { background: var(--ink); color: var(--bg); }
 .tf-err { min-height: 22px; margin-top: 10px; font-size: 12px; letter-spacing: .5px; color: #9a3b2c; }
 .tf-actions { margin-top: 18px; display: flex; align-items: center; gap: 18px; }
 .tf .btn-primary { cursor: pointer; }
@@ -219,9 +225,9 @@ html.js-anim .case-full.open .case-body { opacity: 1; translate: 0 0; }
 .tf-back:hover { background: var(--ink); color: var(--bg); }
 .tf-back[hidden] { display: none; }
 .tf-done .tf-q { margin: 0; }
-.tf-cal { width: 100%; max-width: 1060px; height: 760px; margin: 8px auto 0; }
+.tf-cal { width: 100%; max-width: 1060px; min-height: 560px; margin: 8px auto 0; }
 .tf-cal:not([hidden]) { animation: tfIn .8s var(--ease) both; }
-.tf-cal iframe { width: 100%; height: 100%; border: 0; display: block; }
+.tf-cal iframe { width: 100%; border: 0; display: block; }
 /* one question at a time once the script is running */
 .tf.is-steps .tf-step { display: none; margin-top: 0; }
 .tf.is-steps .tf-step.on { display: block; animation: tfIn .7s var(--ease) both; }
@@ -360,7 +366,7 @@ html.snap footer { scroll-snap-align: end; }
   .tf-progress { margin-bottom: 40px; }
   .tf-q { font-size: 28px; }
   .tf-back { top: 20px; }
-  .tf-cal { height: 880px; margin-top: 0; }
+  .tf-cal { margin-top: 0; }
 }
 /* small phones: keep the nav on one line */
 @media screen and (max-width: 400px) {
@@ -529,9 +535,9 @@ html.snap footer { scroll-snap-align: end; }
   </section>
 
   <!-- ═══════ BOOK A CALL: qualifying form, one question at a time. Answers go to neomasters@masterslinea.com.
-       After they submit, your Calendly opens here so they can book the call.
-       Put your Calendly link (https://calendly.com/...) in data-calendly. While it's empty they see the thank-you line instead. ═══════ -->
-  <section class="book-end" id="book" data-calendly="https://calendly.com/neomasters-masterslinea">
+       After they submit, the Cal.com booking page for their answer to "What are you looking for?" opens here,
+       with their name and email filled in. The pages are set in CAL_PAGES in the script below. ═══════ -->
+  <section class="book-end" id="book">
     <div class="tf" id="tf">
       <div class="tf-progress" aria-hidden="true"><span id="tfBar"></span></div>
       <form class="tf-form" id="tfForm" action="https://formspree.io/f/mdaraere" method="POST">
@@ -544,38 +550,52 @@ html.snap footer { scroll-snap-align: end; }
           <div class="tf-actions"><button type="button" class="btn-primary tf-next"><span class="bt">OK</span></button></div>
         </div>
         <div class="tf-step" data-step="2">
-          <label class="tf-q" for="q2"><span class="tf-n">2 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>Your email</label>
-          <input id="q2" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <label class="tf-q" for="q2"><span class="tf-n">2 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>Your phone number</label>
+          <input id="q2" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
           <p class="tf-err" aria-live="polite"></p>
           <div class="tf-actions"><button type="button" class="btn-primary tf-next"><span class="bt">OK</span></button></div>
         </div>
         <div class="tf-step" data-step="3">
-          <label class="tf-q" for="q3"><span class="tf-n">3 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>What do you do?</label>
-          <textarea id="q3" name="what_you_do" rows="2" required></textarea>
+          <label class="tf-q" for="q3"><span class="tf-n">3 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>Your email</label>
+          <input id="q3" name="email" type="email" autocomplete="email" inputmode="email" required>
           <p class="tf-err" aria-live="polite"></p>
           <div class="tf-actions"><button type="button" class="btn-primary tf-next"><span class="bt">OK</span></button></div>
         </div>
         <div class="tf-step" data-step="4">
-          <label class="tf-q" for="q4"><span class="tf-n">4 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>How many social media followers do you have?</label>
-          <input id="q4" name="followers" type="text" required>
+          <label class="tf-q" for="q4"><span class="tf-n">4 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>What do you do?</label>
+          <select id="q4" name="what_you_do" required><option value="" selected disabled hidden></option><option>Influencer</option><option>Celebrity</option><option>PR agent</option><option>Merchandise agent</option><option>Brand owner</option><option>Starting a brand</option><option>Other</option></select>
+          <input class="tf-other" id="q4o" name="what_you_do_other" type="text" aria-label="What do you do?" hidden disabled>
           <p class="tf-err" aria-live="polite"></p>
           <div class="tf-actions"><button type="button" class="btn-primary tf-next"><span class="bt">OK</span></button></div>
         </div>
-        <div class="tf-step" data-step="5">
-          <label class="tf-q" for="q5"><span class="tf-n">5 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>Links to your pages</label>
-          <textarea id="q5" name="links" rows="2" required></textarea>
+        <div class="tf-step" data-step="5" data-if="q4" data-if-values="Influencer|Celebrity|Brand owner">
+          <label class="tf-q" for="q5"><span class="tf-n">5 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>How many social media followers do you have?</label>
+          <select id="q5" name="followers" required><option value="" selected disabled hidden></option><option>0 to 100,000</option><option>100,000 to 250,000</option><option>250,000 to 500,000</option><option>500,000 to 1 million</option><option>1 million to 5 million</option><option>5 million plus</option></select>
           <p class="tf-err" aria-live="polite"></p>
           <div class="tf-actions"><button type="button" class="btn-primary tf-next"><span class="bt">OK</span></button></div>
         </div>
         <div class="tf-step" data-step="6">
-          <label class="tf-q" for="q6"><span class="tf-n">6 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>What are you looking for?</label>
-          <textarea id="q6" name="looking_for" rows="2" required></textarea>
+          <label class="tf-q" for="q6"><span class="tf-n">6 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>Your website</label>
+          <input id="q6" name="website" type="text" inputmode="url" autocomplete="url" required>
+          <p class="tf-err" aria-live="polite"></p>
+          <div class="tf-actions"><button type="button" class="btn-primary tf-next"><span class="bt">OK</span></button><button type="button" class="tf-na" id="tfNa">N/A</button></div>
+        </div>
+        <div class="tf-step" data-step="7">
+          <label class="tf-q" for="q7"><span class="tf-n">7 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>Your social media pages</label>
+          <textarea id="q7" name="social_media" rows="2" required></textarea>
           <p class="tf-err" aria-live="polite"></p>
           <div class="tf-actions"><button type="button" class="btn-primary tf-next"><span class="bt">OK</span></button></div>
         </div>
-        <div class="tf-step" data-step="7">
-          <label class="tf-q" for="q7"><span class="tf-n">7 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>What are your main problems?</label>
-          <textarea id="q7" name="problems" rows="2" required></textarea>
+        <div class="tf-step" data-step="8">
+          <label class="tf-q" for="q8"><span class="tf-n">8 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>What are you looking for?</label>
+          <select id="q8" name="looking_for" required><option value="" selected disabled hidden></option><option>Building a clothing or fashion brand</option><option>Building merchandise</option><option>Growth operations</option><option>Other</option></select>
+          <input class="tf-other" id="q8o" name="looking_for_other" type="text" aria-label="What are you looking for?" hidden disabled>
+          <p class="tf-err" aria-live="polite"></p>
+          <div class="tf-actions"><button type="button" class="btn-primary tf-next"><span class="bt">OK</span></button></div>
+        </div>
+        <div class="tf-step" data-step="9" data-optional>
+          <label class="tf-q" for="q9"><span class="tf-n">9 <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>What are your main problems?</label>
+          <textarea id="q9" name="problems" rows="2"></textarea>
           <p class="tf-err" aria-live="polite"></p>
           <div class="tf-actions"><button type="submit" class="btn-primary tf-submit"><span class="bt">Submit</span></button></div>
         </div>
@@ -600,7 +620,8 @@ html.snap footer { scroll-snap-align: end; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, t) { return a + (b - a) * t; }
 
-  /* ── qualifying form: one question at a time, Enter moves on, answers sent to Formspree ── */
+  /* ── qualifying form: one question at a time, Enter moves on, answers sent to Formspree.
+        Followers only shows for Influencer, Celebrity and Brand owner; "Other" opens a typed answer. ── */
   (function () {
     var tf = document.getElementById('tf'), form = document.getElementById('tfForm');
     var steps = Array.prototype.slice.call(form.querySelectorAll('.tf-step'));
@@ -608,20 +629,37 @@ html.snap footer { scroll-snap-align: end; }
     var cur = 0, busy = false;
     tf.classList.add('is-steps');
     form.noValidate = true; /* the browser checks required fields only when this script isn't running */
-    function field(i) { return steps[i].querySelector('input, textarea'); }
-    function progress() { bar.style.transform = 'scaleX(' + (cur / steps.length).toFixed(3) + ')'; back.hidden = cur === 0; }
+    function field(i) { return steps[i].querySelector('input:not(.tf-other), textarea, select'); }
+    function other(i) { return steps[i].querySelector('.tf-other'); }
+    function shown(i) {
+      var s = steps[i], dep = s.getAttribute('data-if');
+      if (!dep) return true;
+      var v = document.getElementById(dep).value;
+      return (s.getAttribute('data-if-values') || '').split('|').indexOf(v) !== -1;
+    }
+    function visible() { var v = []; for (var k = 0; k < steps.length; k++) if (shown(k)) v.push(k); return v; }
+    function next(i, dir) { for (var k = i + dir; k >= 0 && k < steps.length; k += dir) if (shown(k)) return k; return -1; }
+    function number() {
+      visible().forEach(function (k, n) { var t = steps[k].querySelector('.tf-n').firstChild; t.nodeValue = (n + 1) + ' '; });
+    }
+    function progress() {
+      var v = visible();
+      bar.style.transform = 'scaleX(' + (v.indexOf(cur) / v.length).toFixed(3) + ')';
+      back.hidden = next(cur, -1) === -1;
+    }
     function inView() { var r = tf.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
     function show(i, focus) {
       steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-      cur = i; progress();
+      cur = i; number(); progress();
       if (focus && inView()) field(i).focus({ preventScroll: true });
     }
     function valid(i) {
-      var f = field(i), err = steps[i].querySelector('.tf-err');
-      f.value = f.value.trim();
+      var f = field(i), o = other(i), err = steps[i].querySelector('.tf-err');
+      if (f.tagName !== 'SELECT') f.value = f.value.trim();
       var msg = '';
-      if (!f.value) msg = 'Please fill this in.';
+      if (!f.value && !steps[i].hasAttribute('data-optional')) msg = 'Please fill this in.';
       else if (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value)) msg = 'Please enter a valid email.';
+      else if (o && !o.hidden) { o.value = o.value.trim(); if (!o.value) { msg = 'Please fill this in.'; err.textContent = msg; o.focus({ preventScroll: true }); return false; } }
       err.textContent = msg;
       if (msg) f.focus({ preventScroll: true });
       return !msg;
@@ -633,52 +671,83 @@ html.snap footer { scroll-snap-align: end; }
       var out = steps[cur]; out.classList.remove('on'); out.classList.add('leave');
       setTimeout(function () { out.classList.remove('leave'); show(to, true); busy = false; }, 320);
     }
+    function submit() { if (typeof form.requestSubmit === 'function') form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true })); }
     steps.forEach(function (s, i) {
-      var nx = s.querySelector('.tf-next');
-      if (nx) nx.addEventListener('click', function () { go(i + 1); });
-      field(i).addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          if (i < steps.length - 1) go(i + 1); else if (typeof form.requestSubmit === 'function') form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true }));
-        }
+      var nx = s.querySelector('.tf-next'), f = field(i), o = other(i);
+      if (nx) nx.addEventListener('click', function () { go(next(i, 1)); });
+      [f, o].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            var n = next(i, 1);
+            if (n !== -1) go(n); else submit();
+          }
+        });
+        el.addEventListener('input', function () { s.querySelector('.tf-err').textContent = ''; });
       });
-      field(i).addEventListener('input', function () { s.querySelector('.tf-err').textContent = ''; });
+      if (f.tagName === 'SELECT') f.addEventListener('change', function () {
+        s.querySelector('.tf-err').textContent = '';
+        if (o) {
+          var on = f.value === 'Other';
+          o.hidden = !on; o.disabled = !on;
+          if (on) o.focus({ preventScroll: true }); else o.value = '';
+        }
+        number(); progress();
+      });
     });
-    back.addEventListener('click', function () { go(cur - 1); });
-    function openCalendly(name, email) {
-      var link = (document.getElementById('book').getAttribute('data-calendly') || '').trim();
-      if (!link) return false;
-      if (!/^https?:\/\//.test(link)) link = 'https://' + link;
-      var u;
-      try { u = new URL(link); } catch (err) { return false; }
-      u.searchParams.set('name', name);
-      u.searchParams.set('email', email);
-      u.searchParams.set('embed_type', 'Inline');
-      u.searchParams.set('embed_domain', location.hostname || 'masterslinea.com');
-      u.searchParams.set('hide_gdpr_banner', '1');
-      u.searchParams.set('background_color', 'f5f2ec');
-      u.searchParams.set('text_color', '111111');
-      u.searchParams.set('primary_color', '8c7a5e');
-      var cal = document.getElementById('tfCal'), f = document.createElement('iframe');
-      f.src = u.toString(); f.title = 'Book a call';
-      cal.appendChild(f); cal.hidden = false;
+    var na = document.getElementById('tfNa');
+    if (na) na.addEventListener('click', function () {
+      var i = steps.indexOf(na.closest('.tf-step'));
+      field(i).value = 'N/A';
+      steps[i].querySelector('.tf-err').textContent = '';
+      go(next(i, 1));
+    });
+    back.addEventListener('click', function () { var p = next(cur, -1); if (p !== -1) go(p); });
+    /* Cal.com booking page for each answer to "What are you looking for?" */
+    var CAL_PAGES = {
+      'Building a clothing or fashion brand': 'neomasters/fashion-and-clothing',
+      'Building merchandise': 'neomasters/merchandise',
+      'Growth operations': 'neomasters/brand-growth',
+      'Other': 'neomasters/introductory-call'
+    };
+    function openCal(name, email, lookingFor) {
+      var link = CAL_PAGES[lookingFor] || CAL_PAGES.Other;
+      /* Cal.com inline embed loader (from Cal.com's own embed code) */
+      (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      var Cal = window.Cal;
+      Cal("init", "book", { origin: "https://app.cal.com" });
+      Cal.config = Cal.config || {};
+      Cal.config.forwardQueryParams = true;
+      var cal = document.getElementById('tfCal');
+      cal.hidden = false;
+      Cal.ns.book("inline", {
+        elementOrSelector: "#tfCal",
+        config: { "layout": "month_view", "useSlotsViewOnSmallScreen": "true", "theme": "light", "name": name, "email": email },
+        calLink: link
+      });
+      Cal.ns.book("ui", { "theme": "light", "cssVarsPerTheme": { "light": { "cal-brand": "#8c7a5e" } }, "hideEventTypeDetails": false, "layout": "month_view" });
       return true;
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!valid(cur)) return;
-      for (var k = 0; k < steps.length; k++) { if (!valid(k)) { show(k, true); return; } }
+      var v = visible();
+      for (var k = 0; k < v.length; k++) { if (!valid(v[k])) { show(v[k], true); return; } }
+      /* a question that isn't shown is not sent */
+      steps.forEach(function (s, k) { s.querySelectorAll('input, textarea, select').forEach(function (el) { if (!el.classList.contains('tf-other')) el.disabled = !shown(k); }); });
       var btn = form.querySelector('.tf-submit'), label = btn.querySelector('.bt');
       btn.disabled = true; label.textContent = 'Sending…';
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error('send failed');
           form.hidden = true; back.hidden = true; bar.style.transform = 'scaleX(1)';
-          if (!openCalendly(field(0).value, field(1).value)) done.hidden = false;
+          if (!openCal(document.getElementById('q1').value, document.getElementById('q3').value, document.getElementById('q8').value)) done.hidden = false;
         })
         .catch(function () {
+          steps.forEach(function (s) { s.querySelectorAll('input:not(.tf-other), textarea, select').forEach(function (el) { el.disabled = false; }); });
           btn.disabled = false; label.textContent = 'Submit';
-          steps[cur].querySelector('.tf-err').textContent = 'That did not send. Email neomasters@masterslinea.com instead.';
+          steps[cur].querySelector('.tf-err').textContent = 'Form failed, error occurred, email neomasters@masterslinea.com';
         });
     });
     show(0, false);
