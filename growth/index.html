@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masters Linea</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/watch/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f5f2ec; --ink: #111111; --gold: #8c7a5e; --dark: #0e0c0a; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: 'Montserrat', sans-serif; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+header { display: flex; justify-content: center; padding: 14px 20px; }
+.brand { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.brand img { height: 56px; width: auto; display: block; }
+.brand span { font-size: 13px; font-weight: 200; letter-spacing: 7px; text-transform: uppercase; }
+main { width: min(1000px, 100% - 32px); margin: 0 auto; padding-bottom: 72px; }
+.film { width: min(100%, calc((100vh - 150px) * 16 / 9)); min-width: min(100%, 560px); margin: 0 auto; aspect-ratio: 16 / 9; background: var(--dark); box-shadow: 0 24px 70px rgba(0,0,0,.18); }
+.film video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--dark); }
+#cal { margin-top: 40px; min-height: 480px; overflow: auto; }
+</style>
+</head>
+<body>
+<header><a class="brand" href="/" aria-label="Masters Linea home"><img src="/watch/logo.png" alt="" width="300" height="300"><span>Masters Linea</span></a></header>
+<main>
+  <div class="film"><video src="/watch/growth.mp4" poster="/watch/poster.webp" controls playsinline preload="metadata" aria-label="Masters Linea film" onerror="this.parentNode.hidden = true"></video></div>
+  <div id="cal"></div>
+  <noscript><a href="https://cal.com/neomasters/brand-growth">cal.com/neomasters/brand-growth</a></noscript>
+</main>
+<script>
+/* Cal.com inline embed, same loader as the homepage booking form */
+(function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "book", { origin: "https://app.cal.com" });
+Cal.ns.book("inline", { elementOrSelector: "#cal", config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "light" }, calLink: "neomasters/brand-growth" });
+Cal.ns.book("ui", { theme: "light", cssVarsPerTheme: { light: { "cal-brand": "#8c7a5e" } }, hideEventTypeDetails: false, layout: "month_view" });
+</script>
+</body>
+</html>
