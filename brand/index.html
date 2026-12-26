@@ -21,13 +21,9 @@ header { display: flex; justify-content: center; padding: 14px 20px; }
 main { width: min(1000px, 100% - 32px); margin: 0 auto; padding-bottom: 72px; }
 .film { width: min(100%, calc((100vh - 150px) * 16 / 9)); min-width: min(100%, 560px); margin: 0 auto; aspect-ratio: 16 / 9; background: var(--dark); box-shadow: 0 24px 70px rgba(0,0,0,.18); }
 .film video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--dark); }
-#size { margin: 40px auto 0; text-align: center; border: 0; }
-#size legend { width: 100%; font-size: 18px; font-weight: 300; line-height: 1.4; margin-bottom: 20px; }
-#size div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-#size button { font: 400 14px 'Montserrat', sans-serif; color: var(--ink); background: #fff; border: 1px solid #cfc6b8; padding: 14px 20px; min-height: 48px; cursor: pointer; }
-#size button:hover { border-color: var(--gold); }
-#size button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #fff; }
-@media (max-width: 600px) { #size button { width: 100%; } }
+#book { display: block; width: min(100%, calc((100vh - 150px) * 16 / 9)); min-width: min(100%, 560px); margin: 28px auto 0; padding: 38px 20px; border: 0; background: var(--ink); color: #fff; font: 400 clamp(30px, 5vw, 48px)/1.1 'Montserrat', sans-serif; cursor: pointer; }
+#book:hover { background: var(--gold); }
+#book[hidden] { display: none; }
 #cal { margin-top: 40px; min-height: 480px; overflow: auto; }
 </style>
 </head>
@@ -35,7 +31,7 @@ main { width: min(1000px, 100% - 32px); margin: 0 auto; padding-bottom: 72px; }
 <header><a class="brand" href="/" aria-label="Masters Linea home"><img src="/watch/logo.png" alt="" width="300" height="300"><span>Masters Linea</span></a></header>
 <main>
   <div class="film"><video src="/watch/brand.mp4" poster="/watch/poster.webp" controls playsinline preload="metadata" aria-label="Masters Linea film" onerror="this.parentNode.hidden = true"></video></div>
-  <fieldset id="size"><legend>What did your brand sell in the last 12 months?</legend><div><button type="button" aria-pressed="false">Not selling yet</button><button type="button" aria-pressed="false">Under £100K</button><button type="button" aria-pressed="false">£100K to £500K</button><button type="button" aria-pressed="false">£500K to £1.5M</button><button type="button" aria-pressed="false">Over £1.5M</button></div></fieldset>
+  <button id="book" type="button">Book call now</button>
   <div id="cal" hidden></div>
   <noscript><a href="https://cal.com/neomasters/fashion-and-clothing">cal.com/neomasters/fashion-and-clothing</a></noscript>
 </main>
@@ -43,16 +39,13 @@ main { width: min(1000px, 100% - 32px); margin: 0 auto; padding-bottom: 72px; }
 /* Cal.com inline embed, same loader as the homepage booking form */
 (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
 Cal("init", "book", { origin: "https://app.cal.com" });
-/* one size question first; the answer goes into the booking notes */
-var size = document.getElementById("size"), cal = document.getElementById("cal");
-size.addEventListener("click", function (e) {
-  var b = e.target.closest("button");
-  if (!b) return;
-  size.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+/* the button opens the calendar in its place */
+document.getElementById("book").addEventListener("click", function () {
+  var cal = document.getElementById("cal");
+  this.hidden = true;
   cal.hidden = false;
-  cal.innerHTML = "";
-  Cal.ns.book("inline", { elementOrSelector: "#cal", config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "light", notes: size.querySelector("legend").textContent + " " + b.textContent }, calLink: "neomasters/fashion-and-clothing" });
-  cal.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  Cal.ns.book("inline", { elementOrSelector: "#cal", config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "light" }, calLink: "neomasters/fashion-and-clothing" });
+  cal.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 Cal.ns.book("ui", { theme: "light", cssVarsPerTheme: { light: { "cal-brand": "#8c7a5e" } }, hideEventTypeDetails: false, layout: "month_view" });
 </script>
